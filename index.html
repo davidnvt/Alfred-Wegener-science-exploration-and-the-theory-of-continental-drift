@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Alfred Wegener | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option, .yn-radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+            margin-bottom: 8px;
+        }
+        .mc-option label, .yn-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px 14px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+        }
+        .mc-option input, .yn-radio-group input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .question-block {
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            color: #1e3a45;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .summary-paragraph {
+            font-size: 0.75rem;
+            line-height: 1.7;
+            margin: 16px 0;
+            background: #fffef7;
+            padding: 12px 16px;
+            border-radius: 20px;
+            border: 1px solid #e9e5d8;
+        }
+        .blank-with-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f5f7fb;
+            border-radius: 40px;
+            padding: 2px 10px 2px 6px;
+            margin: 0 4px;
+            border: 1px solid #dce3ec;
+        }
+        .blank-number {
+            font-weight: 800;
+            background: #e0e7ef;
+            border-radius: 30px;
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            color: #1e4a5f;
+        }
+        .blank-select {
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.7rem;
+            padding: 4px 2px;
+            cursor: pointer;
+            color: #2c6e5c;
+        }
+        .blank-select:focus {
+            outline: none;
+        }
+        .options-panel {
+            background: #f3f6fc;
+            border-radius: 24px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #e2edf2;
+        }
+        .option-badge {
+            background: white;
+            border-radius: 32px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid #cbdbe0;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 6px 10px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+        strong.emphasis {
+            font-weight: 700;
+            color: #1f4e5c;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-section">
+        <div>
+            <h1>🌍 Alfred Wegener: science, exploration and the theory of continental drift</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Cambridge 18 Test 4 Passage 3</span>
+            </div>
+            <p style="font-style:italic; font-size:0.7rem;">by Mott T Greene — a biographical account of Alfred Wegener's life and the controversial birth of continental drift theory.</p>
+        </div>
+        <p><strong>READING PASSAGE 3</strong><br>You should spend about 20 minutes on <strong>Questions 27–40</strong>, which are based on Reading Passage 3 below.</p>
+        <p><strong>Alfred Wegener: science, exploration and the theory of continental drift</strong><br><em>by Mott T Greene</em></p>
+        <p><strong>Introduction</strong><br>This is a book about the life and scientific work of Alfred Wegener, whose reputation today rests with his theory of continental displacement, better known as 'continental drift'. Wegener proposed this theory in 1912 and developed it extensively for nearly 20 years. His book on the subject, <em>The Origin of Continents and Oceans</em>, went through four editions and was the focus of an international controversy in his lifetime and for some years after his death.</p>
+        <p>Wegener's basic idea was that many mysteries about the Earth's history could be solved if one supposed that the continents moved laterally, rather than supposing that they remained fixed in place. Wegener showed in great detail how such continental movements were plausible and how they worked, using evidence from a large number of sciences including geology, geophysics, paleontology, and climatology. Wegener's idea — that the continents move — is at the heart of the theory that guides Earth sciences today: namely plate tectonics. Plate tectonics is in many respects quite different from Wegener's proposal, in the same way that modern evolutionary theory is very different from the ideas Charles Darwin proposed in the 1850s about biological evolution. Yet plate tectonics is a descendant of Alfred Wegener's theory of continental drift, in quite the same way that modern evolutionary theory is a descendant of Darwin's theory of natural selection.</p>
+        <p>When I started writing about Wegener's life and work, one of the most intriguing things about him for me was that, although he came up with a theory on continental drift, he was not a geologist. He trained as an astronomer and pursued a career in atmospheric physics. When he proposed the theory of continental displacements in 1912, he was a lecturer in physics and astronomy at the University of Marburg, in southern Germany. However, he was not an 'unknown'. In 1906 he had set a world record (with his brother Kurt) for time aloft in a hot-air balloon: 52 hours. Between 1906 and 1908 he had taken part in a highly publicized and extremely dangerous expedition to the coast of northeast Greenland. He had also made a name for himself amongst a small circle of meteorologists and atmospheric physicists in Germany as the author of a textbook, <em>Thermodynamics of the Atmosphere</em> (1911), and of a number of interesting scientific papers.</p>
+        <p>As important as Wegener's work on continental drift has turned out to be, it was largely a sideline to his interest in atmospheric physics, geophysics, and paleoclimatology; and thus I have been at great pains to put Wegener's work on continental drift in the larger context of his other scientific work, and in the even larger context of atmospheric sciences in his lifetime. This is a 'continental drift book' only to the extent that Wegener was interested in that topic and later became famous for it. My treatment of his other scientific work is no less detailed, though I certainly have devoted more attention to the reception of his ideas on continental displacement, as they were much more controversial than his other work.</p>
+        <p>Readers interested in the specific detail of Wegener's career will see that he often stopped pursuing a given line of investigation (sometimes for years on end), only to pick it up later. I have tried to divide Wegener's life into big digests to his rapidly shifting interests by characterizing different phases of his life as careers in different sciences, which is reflected in the titles of the chapters. Thus, the index should be a sufficient guide for those interested in a particular aspect of Wegener's life but perhaps not all of it. My own feeling, however, is that the parts do not make as much sense on their own as do all of his activities taken together. In this respect I urge readers to try to experience Wegener's life as he lived it, with all the interruptions, changes of mind, and renewed efforts this entailed.</p>
+        <p>Wegener left behind a few published works but, as was standard practice, these reported the results of his work — not the journey he took to reach that point. Only a few hundred of the many thousands of letters he wrote and received in his lifetime have survived and he didn't keep notebooks or diaries that recorded his life and activities. He was not active (with a few exceptions) in scientific societies, and did not seek to find influence or advance his ideas through professional contacts and politics, spending most of his time at home in his study reading and writing, or in the field collecting observations.</p>
+        <p>Some famous scientists, such as Newton, Darwin, and Einstein, left mountains of written material behind, hundreds of notebooks and letters numbering in the tens of thousands. Others, like Michael Faraday, left extensive journals of their thoughts and speculations, parallel to their scientific notebooks. The more such material a scientist leaves behind, the better chance a biographer has of forming an accurate picture of how a scientist's ideas took shape and evolved.</p>
+        <p>I am firmly of the opinion that most of us, Wegener included, are not in any real sense the authors of our own lives. We plan, think, and act, often with apparent freedom, but most of the time our lives 'happen to us', and we only retrospectively turn this happenstance into a coherent narrative of fulfilled intentions. This book, therefore, is a story both of the life and scientific work that Alfred Wegener planned and intended and of the life and scientific work that actually 'happened to him'. These are, as I think you will soon see, not always the same thing.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+
+        <!-- QUESTIONS 27–30 : YES/NO/NOT GIVEN -->
+        <div class="quiz-card">
+            <div class="section-title">✅ Questions 27–30</div>
+            <div class="instruction-text">
+                Do the following statements agree with the claims of the writer in Reading Passage 3?<br>
+                Write <strong>YES</strong> (agrees), <strong>NO</strong> (contradicts), or <strong>NOT GIVEN</strong>.
+            </div>
+            <div class="question-block">
+                <div class="question-text"><strong>27.</strong> Wegener's ideas about continental drift were widely disputed while he was alive.</div>
+                <div class="yn-radio-group"><label><input type="radio" name="q27" value="YES"> Yes</label><label><input type="radio" name="q27" value="NO"> No</label><label><input type="radio" name="q27" value="NOT GIVEN"> Not Given</label></div>
+                <div id="exp-27" class="explanation-box"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><strong>28.</strong> The idea that the continents remained fixed in place was defended in a number of respected scientific publications.</div>
+                <div class="yn-radio-group"><label><input type="radio" name="q28" value="YES"> Yes</label><label><input type="radio" name="q28" value="NO"> No</label><label><input type="radio" name="q28" value="NOT GIVEN"> Not Given</label></div>
+                <div id="exp-28" class="explanation-box"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><strong>29.</strong> Wegener relied on a limited range of scientific fields to support his theory of continental drift.</div>
+                <div class="yn-radio-group"><label><input type="radio" name="q29" value="YES"> Yes</label><label><input type="radio" name="q29" value="NO"> No</label><label><input type="radio" name="q29" value="NOT GIVEN"> Not Given</label></div>
+                <div id="exp-29" class="explanation-box"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><strong>30.</strong> The similarities between Wegener's theory of continental drift and modern-day plate tectonics are enormous.</div>
+                <div class="yn-radio-group"><label><input type="radio" name="q30" value="YES"> Yes</label><label><input type="radio" name="q30" value="NO"> No</label><label><input type="radio" name="q30" value="NOT GIVEN"> Not Given</label></div>
+                <div id="exp-30" class="explanation-box"></div>
+            </div>
+        </div>
+
+        <!-- QUESTIONS 31–36 : SUMMARY COMPLETION (drop-downs) -->
+        <div class="quiz-card">
+            <div class="section-title">📝 Questions 31–36</div>
+            <div class="instruction-text">
+                Complete the summary using the list of phrases, <strong>A–J</strong>, below.<br>
+                Write the correct letter in boxes 31–36.
+            </div>
+            <div class="options-panel">
+                <span class="option-badge"><strong>A</strong> modest fame</span>
+                <span class="option-badge"><strong>B</strong> vast range</span>
+                <span class="option-badge"><strong>C</strong> record-breaking achievement</span>
+                <span class="option-badge"><strong>D</strong> research methods</span>
+                <span class="option-badge"><strong>E</strong> select group</span>
+                <span class="option-badge"><strong>F</strong> professional interests</span>
+                <span class="option-badge"><strong>G</strong> scientific debate</span>
+                <span class="option-badge"><strong>H</strong> hazardous exploration</span>
+                <span class="option-badge"><strong>I</strong> biographer's perspective</span>
+                <span class="option-badge"><strong>J</strong> narrow investigation</span>
+            </div>
+            <div class="summary-paragraph">
+                <strong>Wegener's life and work</strong><br><br>
+                One of the remarkable things about Wegener from a 
+                <span class="blank-with-number"><span class="blank-number">31</span> 
+                <select id="select31" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                is that although he proposed a theory of continental drift, he was not a geologist. His 
+                <span class="blank-with-number"><span class="blank-number">32</span> 
+                <select id="select32" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                were limited to atmospheric physics. However, at the time he proposed his theory of continental drift in 1912, he was already a person of 
+                <span class="blank-with-number"><span class="blank-number">33</span> 
+                <select id="select33" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                . Six years previously, there had been his 
+                <span class="blank-with-number"><span class="blank-number">34</span> 
+                <select id="select34" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                of 52 hours in a hot-air balloon, followed by his well-publicised but 
+                <span class="blank-with-number"><span class="blank-number">35</span> 
+                <select id="select35" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                of Greenland's coast. With the publication of his textbook on thermodynamics, he had also come to the attention of a 
+                <span class="blank-with-number"><span class="blank-number">36</span> 
+                <select id="select36" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                of German scientists.
+            </div>
+            <div id="exp-summary" class="explanation-box"></div>
+        </div>
+
+        <!-- QUESTIONS 37–40 MULTIPLE CHOICE -->
+        <div class="quiz-card">
+            <div class="section-title">📌 Questions 37–40</div>
+            <div class="instruction-text">Choose the correct letter, <strong>A, B, C or D</strong>.</div>
+            <div class="question-block"><div class="question-text"><strong>37.</strong> What is Mott T Greene doing in the fifth paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q37" value="A"> A. describing what motivated him to write the book</label><label><input type="radio" name="q37" value="B"> B. explaining why it is desirable to read the whole book</label><label><input type="radio" name="q37" value="C"> C. suggesting why Wegener pursued so many different careers</label><label><input type="radio" name="q37" value="D"> D. indicating what aspects of Wegener's life interested him most</label></div><div id="exp-37" class="explanation-box"></div></div>
+            <div class="question-block"><div class="question-text"><strong>38.</strong> What is said about Wegener in the sixth paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q38" value="A"> A. He was not a particularly ambitious person.</label><label><input type="radio" name="q38" value="B"> B. He kept a record of all his scientific observations.</label><label><input type="radio" name="q38" value="C"> C. He did not adopt many of the scientific practices of the time.</label><label><input type="radio" name="q38" value="D"> D. He enjoyed discussing new discoveries with other scientists.</label></div><div id="exp-38" class="explanation-box"></div></div>
+            <div class="question-block"><div class="question-text"><strong>39.</strong> What does Greene say about some other famous scientists?</div>
+            <div class="mc-option"><label><input type="radio" name="q39" value="A"> A. Their published works had a greater impact than Wegener's did.</label><label><input type="radio" name="q39" value="B"> B. They had fewer doubts about their scientific ideas than Wegener did.</label><label><input type="radio" name="q39" value="C"> C. Their scientific ideas were more controversial than Wegener's.</label><label><input type="radio" name="q39" value="D"> D. They are easier subjects to write about than Wegener.</label></div><div id="exp-39" class="explanation-box"></div></div>
+            <div class="question-block"><div class="question-text"><strong>40.</strong> What is Greene's main point in the final paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q40" value="A"> A. It is not enough in life to have good intentions.</label><label><input type="radio" name="q40" value="B"> B. People need to plan carefully if they want to succeed.</label><label><input type="radio" name="q40" value="C"> C. People have little control over many aspects of their lives.</label><label><input type="radio" name="q40" value="D"> D. It is important that people ensure they have the freedom to act.</label></div><div id="exp-40" class="explanation-box"></div></div>
+        </div>
+        <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS (Cambridge 18 Test 4 Passage 3)
+    const CORRECT = {
+        q27: "YES", q28: "NOT GIVEN", q29: "NO", q30: "NO",
+        q31: "I", q32: "F", q33: "A", q34: "C", q35: "H", q36: "E",
+        q37: "B", q38: "C", q39: "D", q40: "C"
+    };
+
+    let submitted = false;
+
+    function getSelectValue(id) {
+        let sel = document.getElementById(id);
+        return sel ? sel.value : "";
+    }
+
+    function getRadioValue(name) {
+        let radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function collectAnswers() {
+        return {
+            q27: getRadioValue("q27"), q28: getRadioValue("q28"), q29: getRadioValue("q29"), q30: getRadioValue("q30"),
+            q31: getSelectValue("select31"), q32: getSelectValue("select32"), q33: getSelectValue("select33"),
+            q34: getSelectValue("select34"), q35: getSelectValue("select35"), q36: getSelectValue("select36"),
+            q37: getRadioValue("q37"), q38: getRadioValue("q38"), q39: getRadioValue("q39"), q40: getRadioValue("q40")
+        };
+    }
+
+    function getExplanation(qNum, userAns, correctAns) {
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "" || !userAns) ? "(not answered)" : userAns;
+        let base = `<strong>${status}</strong><br>Your answer: ${userDisplay} | Correct: ${correctAns}<br><br>📖 `;
+        const explanations = {
+            27: "Introduction states Wegener's book was 'the focus of an international controversy in his lifetime'. → YES.",
+            28: "Writer does not claim that fixed-continent view was defended in respected publications; no mention. → NOT GIVEN.",
+            29: "Paragraph 2: Wegener used evidence from 'a large number of sciences including geology, geophysics, paleontology, climatology'. Contradicts 'limited range'. → NO.",
+            30: "Paragraph 2: 'Plate tectonics is in many respects quite different from Wegener's proposal' → similarities not enormous. → NO.",
+            31: "Paragraph 3: from biographer's perspective (Greene) that Wegener wasn't a geologist. → I (biographer's perspective).",
+            32: "Paragraph 3: 'He trained as an astronomer and pursued a career in atmospheric physics' → professional interests. → F.",
+            33: "Paragraph 3: 'However, he was not an “unknown” ... made a name for himself' → modest fame. → A.",
+            34: "Paragraph 3: 'set a world record ... 52 hours' → record-breaking achievement. → C.",
+            35: "Paragraph 3: 'extremely dangerous expedition' → hazardous exploration. → H.",
+            36: "Paragraph 3: 'a small circle of meteorologists' → select group. → E.",
+            37: "Fifth paragraph: Greene says parts 'do not make as much sense on their own', urges readers to experience Wegener's whole life → explains why reading whole book is desirable. → B.",
+            38: "Sixth paragraph: Wegener didn't keep notebooks, wasn't active in societies, didn't network → didn't adopt many practices of the time. → C.",
+            39: "Paragraph 7: Newton, Darwin, Einstein left vast written materials → easier for biographer to form accurate picture → easier subjects to write about. → D.",
+            40: "Final paragraph: 'most of us ... are not in any real sense the authors of our own lives' → people have little control over many aspects. → C."
+        };
+        return base + (explanations[qNum] || "Refer to passage.");
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let user = collectAnswers();
+        let totalScore = 0;
+
+        // Summary 31-36 combined display
+        let summaryHtml = `<strong>📋 Summary answers 31–36</strong><br>`;
+        let summaryCorrect = true;
+        for (let i=31; i<=36; i++) {
+            let q = `q${i}`;
+            let correct = CORRECT[q];
+            let userAns = user[q];
+            let ok = (userAns === correct);
+            if (ok) totalScore++;
+            summaryHtml += `<p><strong>${i}.</strong> Your: ${userAns || 'blank'} → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+        }
+        summaryHtml += `<div class="word-detail"><strong>Answer key:</strong> 31=I, 32=F, 33=A, 34=C, 35=H, 36=E</div>`;
+        let summaryExp = document.getElementById("exp-summary");
+        if (summaryExp) {
+            summaryExp.innerHTML = summaryHtml;
+            summaryExp.classList.add("show");
+        }
+
+        // process YN 27-30 and MC 37-40
+        for (let i=27; i<=30; i++) {
+            let q = `q${i}`;
+            let correct = CORRECT[q];
+            let userAns = user[q];
+            if (userAns === correct) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+        for (let i=37; i<=40; i++) {
+            let q = `q${i}`;
+            let correct = CORRECT[q];
+            let userAns = user[q];
+            if (userAns === correct) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+        // disable all interactive components except reset
+        document.querySelectorAll('select, input[type="radio"], .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for (let i=31; i<=36; i++) {
+            let sel = document.getElementById(`select${i}`);
+            if (sel) sel.value = "";
+        }
+        for (let i=27; i<=30; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            let exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        for (let i=37; i<=40; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            let exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        let summaryExp = document.getElementById("exp-summary");
+        if (summaryExp) summaryExp.classList.remove("show");
+        document.querySelectorAll('select, input[type="radio"], .btn-submit').forEach(el => {
+            el.disabled = false;
+        });
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
